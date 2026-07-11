@@ -1,7 +1,3 @@
 export default function Home() {
-  return (
-    <main>
-      <h1>AgriRakshak</h1>
-    </main>
-  );
+  return <h1 style={{fontSize: "50px", color: "red"}}>TEST AGRIRAKSHAK</h1>;
 }

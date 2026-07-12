@@ -183,21 +183,17 @@ export default function Home() {
     Smart farming solution for a better tomorrow.
   </p>
 
+  <h4  className="creator">
+  ✨ Developed by Abhishek Gupta
+</h4>
+  
+
   <p>
     © 2026 AgriRakshak. All rights reserved.
   </p>
-<nav className="navbar">
 
-  <h2>🌾 AgriRakshak</h2>
+</footer>
 
-  <div>
-    <a href="#">Home</a>
-    <a href="#">AI Doctor</a>
-    <a href="#">Weather</a>
-    <a href="#">Contact</a>
-  </div>
-
-</nav>
-</footer></main>
-);
+</main>
+  );
 }

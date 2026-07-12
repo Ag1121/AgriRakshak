@@ -1,0 +1,346 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 40px;
+  background: #f1f8e9;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero h1 {
+  font-size: 50px;
+  color: #1b5e20;
+}
+
+.hero h1 span {
+  color: #43a047;
+}
+
+.hero p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.hero button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  border: none;
+  background: #2e7d32;
+  color: white;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.hero-image {
+  font-size: 150px;
+}
+
+@media(max-width:768px){
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:35px;
+  }
+}.doctor {
+  padding: 60px 40px;
+  text-align: center;
+  background: white;
+}
+
+.doctor h2 {
+  font-size: 35px;
+  color: #1b5e20;
+}
+
+.doctor p {
+  color: #555;
+  font-size: 18px;
+}
+
+.doctor-card {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.doctor-card div {
+  width: 300px;
+  padding: 30px;
+  border-radius: 15px;
+  background: #f1f8e9;
+  box-shadow: 0 5px 15px #ddd;
+}
+
+.doctor button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+}
+
+@media(max-width:768px){
+  .doctor-card{
+    flex-direction:column;
+    align-items:center;
+  }
+}.weather {
+  padding: 60px 40px;
+  text-align: center;
+  background: #e3f2fd;
+}
+
+.weather h2 {
+  color: #1565c0;
+  font-size: 35px;
+}
+
+.weather-card {
+  background: white;
+  width: 300px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #ccc;
+}
+
+.weather-card p {
+  font-size: 18px;
+}.mandi {
+  padding: 60px 40px;
+  text-align: center;
+  background: #fff8e1;
+}
+
+.mandi h2 {
+  color: #e65100;
+  font-size: 35px;
+}
+
+.mandi-card {
+  background: white;
+  width: 300px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #ccc;
+}
+
+.mandi-card h3 {
+  margin-bottom: 5px;
+}.features {
+  padding: 60px 40px;
+  text-align: center;
+  background: #f1f8e9;
+}
+
+.features h2 {
+  color: #1b5e20;
+  font-size: 35px;
+}
+
+.feature-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.feature-box div {
+  width: 250px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #ccc;
+}
+
+.feature-box h3 {
+  color: #2e7d32;
+}
+
+
+@media(max-width:768px){
+
+  .feature-box {
+    flex-direction: column;
+    align-items: center;
+  }
+
+}.contact {
+  padding: 60px 40px;
+  text-align: center;
+  background: #e8f5e9;
+}
+
+.contact h2 {
+  color: #1b5e20;
+  font-size: 35px;
+}
+
+.contact-box {
+  width: 320px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #ccc;
+}
+
+.contact button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+}.footer {
+  padding: 30px;
+  text-align: center;
+  background: #1b5e20;
+  color: white;
+}
+
+.footer h3 {
+  font-size: 28px;
+}
+
+.footer p {
+  margin: 8px;
+}/* ===== AgriRakshak Premium Upgrade ===== */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8fff5;
+}
+
+
+/* Hero Upgrade */
+
+.hero {
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+}
+
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero button {
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(46,125,50,0.3);
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+}
+
+
+/* Common Cards */
+
+.doctor-card div,
+.weather-card,
+.mandi-card,
+.feature-box div,
+.contact-box {
+  transition: 0.3s;
+}
+
+
+.doctor-card div:hover,
+.weather-card:hover,
+.mandi-card:hover,
+.feature-box div:hover,
+.contact-box:hover {
+  transform: translateY(-8px);
+}
+
+
+/* Section Heading */
+
+section h2 {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+
+/* Feature Cards */
+
+.feature-box div {
+  border: 1px solid #e0e0e0;
+}
+
+
+/* Contact Button */
+
+.contact button {
+  transition: 0.3s;
+}
+
+.contact button:hover {
+  transform: scale(1.05);
+}
+
+
+/* Mobile Improvement */
+
+@media(max-width:768px){
+
+  .hero {
+    padding:20px;
+  }
+
+  .doctor,
+  .weather,
+  .mandi,
+  .features,
+  .contact {
+    padding:40px 20px;
+  }
+
+}.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.navbar h2 {
+  color:#1b5e20;
+}
+
+.navbar a {
+  margin-left:20px;
+  text-decoration:none;
+  color:#333;
+}
+
+.navbar a:hover {
+  color:#2e7d32;
+}
+
+@media(max-width:768px){
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+}

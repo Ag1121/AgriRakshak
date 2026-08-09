@@ -322,16 +322,22 @@ export default function Home() {
   generated from technical indicators and are not guaranteed financial
   advice.
 
-  <div style={{
-    marginTop: "18px",
-    paddingTop: "18px",
-    borderTop: "1px solid #164b36",
-    color: "#9fb5ad",
-    fontSize: "15px"
-  }}>
+  <div
+    style={{
+      marginTop: "18px",
+      paddingTop: "18px",
+      borderTop: "1px solid #164b36",
+      color: "#9fb5ad",
+      fontSize: "15px",
+    }}
+  >
     ✨ Developed by{" "}
     <strong style={{ color: "#42e88a" }}>
       Abhishek Gupta
     </strong>
   </div>
 </footer>
+
+</main>
+);
+}

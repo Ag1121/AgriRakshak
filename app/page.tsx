@@ -324,4 +324,11 @@ export default function Home() {
       </footer>
     </main>
   );
-}
+}<footer style={{
+  textAlign: "center",
+  padding: "25px",
+  color: "#9fb5ad",
+  borderTop: "1px solid #12352a"
+}}>
+  ✨ Developed by <strong style={{color:"#535554"}}>Abhishek Gupta</strong>
+</footer>

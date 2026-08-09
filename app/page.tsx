@@ -24,137 +24,172 @@ type MarketData = {
   updatedAt: string;
   nifty: MarketItem;
   bankNifty: MarketItem;
-  vix: {
-    price: number;
-  };
+  vix: { price: number };
   source: string;
 };
 
-const money = (value: number) =>
-  value.toLocaleString("en-IN", {
+const money = (v: number) =>
+  v.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
 
-function SignalBox({ data }: { data: MarketItem }) {
-  const signal = data.signal;
-
-  const signalClass =
-    signal === "CALL"
+function Signal({ data }: { data: MarketItem }) {
+  const cls =
+    data.signal === "CALL"
       ? "call"
-      : signal === "PUT"
-        ? "put"
-        : "neutral";
+      : data.signal === "PUT"
+      ? "put"
+      : "neutral";
 
   return (
-    <div className="signal-box">
-      <div className={`signal-dot ${signalClass}`} />
-      <span className={`signal-text ${signalClass}`}>{signal}</span>
-    </div>
-  );
-}
-
-function IndicatorPanel({
-  title,
-  data,
-}: {
-  title: string;
-  data: MarketItem;
-}) {
-  return (
-    <div className="panel">
-      <div className="eyebrow">TECHNICAL ANALYSIS</div>
-      <h2>{title} Indicators</h2>
-
-      <div className="indicator-list">
-        <div className="indicator-row">
-          <span>Price</span>
-          <strong>{money(data.price)}</strong>
-        </div>
-
-        <div className="indicator-row">
-          <span>EMA 20</span>
-          <strong>{money(data.ema20)}</strong>
-        </div>
-
-        <div className="indicator-row">
-          <span>EMA 50</span>
-          <strong>{money(data.ema50)}</strong>
-        </div>
-
-        <div className="indicator-row">
-          <span>RSI</span>
-          <strong>{data.rsi.toFixed(2)}</strong>
-        </div>
-
-        <div className="indicator-row">
-          <span>Support</span>
-          <strong>{money(data.support)}</strong>
-        </div>
-
-        <div className="indicator-row">
-          <span>Resistance</span>
-          <strong>{money(data.resistance)}</strong>
-        </div>
-
-        <div className="indicator-row">
-          <span>ATR</span>
-          <strong>{data.atr.toFixed(2)}</strong>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SignalPanel({
-  title,
-  data,
-}: {
-  title: string;
-  data: MarketItem;
-}) {
-  const isTrade = data.signal !== "NO TRADE";
-
-  return (
-    <div className="panel signal-panel">
-      <div className="eyebrow">AUTOMATED SIGNAL</div>
-
-      <h2>{title} Signal</h2>
-
-      <SignalBox data={data} />
-
-      <div className="strength-row">
-        <span>Signal Strength</span>
-        <strong>{data.strength}/100</strong>
+    <div className={`signal-box ${cls}`}>
+      <div className="signal-top">
+        <span className="pulse" />
+        AUTOMATED SIGNAL
       </div>
 
-      {isTrade ? (
+      <div className="signal-name">{data.signal}</div>
+
+      <div className="strength">
+        <div>
+          Signal Strength <b>{data.strength}/100</b>
+        </div>
+        <div className="strength-bar">
+          <span style={{ width: `${data.strength}%` }} />
+        </div>
+      </div>
+
+      {data.signal !== "NO TRADE" && (
         <div className="trade-grid">
-          <div className="trade-card">
-            <span>ENTRY</span>
-            <strong>{money(data.entry)}</strong>
+          <div>
+            <small>ENTRY</small>
+            <b>{money(data.entry)}</b>
           </div>
-
-          <div className="trade-card">
-            <span>STOP LOSS</span>
-            <strong>{money(data.stopLoss)}</strong>
+          <div>
+            <small>STOP LOSS</small>
+            <b>{money(data.stopLoss)}</b>
           </div>
-
-          <div className="trade-card">
-            <span>TARGET 1</span>
-            <strong>{money(data.target1)}</strong>
+          <div>
+            <small>TARGET 1</small>
+            <b>{money(data.target1)}</b>
           </div>
-
-          <div className="trade-card">
-            <span>TARGET 2</span>
-            <strong>{money(data.target2)}</strong>
+          <div>
+            <small>TARGET 2</small>
+            <b>{money(data.target2)}</b>
           </div>
-        </div>
-      ) : (
-        <div className="no-trade-message">
-          Market conditions are mixed. Wait for stronger confirmation.
         </div>
       )}
+
+      {data.signal === "NO TRADE" && (
+        <p className="wait">
+          Market conditions are mixed. Waiting for confirmation.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Chart({ data }: { data: MarketItem }) {
+  const points = [
+    data.support,
+    data.support + data.atr * 0.4,
+    data.price - data.atr * 0.5,
+    data.price + data.atr * 0.2,
+    data.resistance - data.atr * 0.4,
+    data.price,
+  ];
+
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+
+  const getY = (v: number) => 250 - ((v - min) / (max - min || 1)) * 190;
+
+  return (
+    <div className="chart">
+      <div className="chart-head">
+        <div>
+          <span className="live-dot" /> LIVE CHART
+        </div>
+        <strong>{money(data.price)}</strong>
+      </div>
+
+      <svg viewBox="0 0 900 280" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopOpacity="0.35" />
+            <stop offset="100%" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {[50, 100, 150, 200, 250].map((y) => (
+          <line
+            key={y}
+            x1="0"
+            y1={y}
+            x2="900"
+            y2={y}
+            className="grid-line"
+          />
+        ))}
+
+        <polyline
+          points={points
+            .map((p, i) => `${i * 170 + 30},${getY(p)}`)
+            .join(" ")}
+          className="price-line"
+        />
+
+        <polygon
+          points={`30,${getY(points[0])} ${points
+            .map((p, i) => `${i * 170 + 30},${getY(p)}`)
+            .join(" ")} 880,280 30,280`}
+          fill="url(#area)"
+          className="price-area"
+        />
+
+        {points.map((p, i) => (
+          <circle
+            key={i}
+            cx={i * 170 + 30}
+            cy={getY(p)}
+            r="4"
+            className="price-dot"
+          />
+        ))}
+      </svg>
+
+      <div className="chart-levels">
+        <span>SUPPORT {money(data.support)}</span>
+        <span>EMA20 {money(data.ema20)}</span>
+        <span>EMA50 {money(data.ema50)}</span>
+        <span>RESISTANCE {money(data.resistance)}</span>
+      </div>
+    </div>
+  );
+}
+
+function Indicators({ data }: { data: MarketItem }) {
+  const items = [
+    ["PRICE", money(data.price)],
+    ["EMA 20", money(data.ema20)],
+    ["EMA 50", money(data.ema50)],
+    ["RSI", data.rsi.toFixed(2)],
+    ["SUPPORT", money(data.support)],
+    ["RESISTANCE", money(data.resistance)],
+    ["ATR", data.atr.toFixed(2)],
+  ];
+
+  return (
+    <div className="indicators">
+      <div className="section-title">TECHNICAL MATRIX</div>
+
+      {items.map(([name, value]) => (
+        <div className="indicator" key={name}>
+          <span>{name}</span>
+          <b>{value}</b>
+        </div>
+      ))}
     </div>
   );
 }
@@ -172,19 +207,15 @@ export default function Home() {
         cache: "no-store",
       });
 
-      if (!response.ok) {
-        throw new Error("Market API failed");
-      }
+      if (!response.ok) throw new Error("API failed");
 
       const result = await response.json();
 
-      if (!result.success) {
-        throw new Error("Invalid market data");
-      }
+      if (!result.success) throw new Error("Invalid data");
 
       setData(result);
     } catch (err) {
-      console.error("Market data error:", err);
+      console.error(err);
       setError("Market data load nahi ho pa raha.");
     } finally {
       setLoading(false);
@@ -202,142 +233,156 @@ export default function Home() {
   if (loading && !data) {
     return (
       <main className="loading-screen">
-        <div className="loading-logo">📊</div>
-        <h2>MarketRakshak</h2>
-        <p>Market data loading...</p>
+        <div className="earth" />
+        <h2>MARKET<span>RAKSHAK</span></h2>
+        <p>Connecting to market intelligence...</p>
       </main>
     );
   }
 
-  if (error && !data) {
+  if (!data) {
     return (
       <main className="loading-screen">
-        <div className="error-icon">!</div>
-        <h2>Market Data Unavailable</h2>
+        <h2>MARKET<span>RAKSHAK</span></h2>
         <p>{error}</p>
-        <button className="retry-btn" onClick={loadMarketData}>
-          Retry
-        </button>
+        <button onClick={loadMarketData}>RETRY CONNECTION</button>
       </main>
     );
   }
 
-  if (!data) return null;
-
-  const updatedTime = new Date(data.updatedAt).toLocaleTimeString("en-IN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  const updated = new Date(data.updatedAt).toLocaleTimeString("en-IN");
 
   return (
-    <main className="app">
-      <header className="navbar">
+    <main className="terminal">
+
+      <div className="stars" />
+      <div className="glow glow-one" />
+      <div className="glow glow-two" />
+
+      <header className="topbar">
         <div className="brand">
-          <span className="brand-icon">📊</span>
-          <span>MarketRakshak</span>
+          <div className="brand-icon">◉</div>
+          <div>
+            <h1>MARKET<span>RAKSHAK</span></h1>
+            <small>AI MARKET INTELLIGENCE</small>
+          </div>
         </div>
 
-        <div className="live">
+        <div className="market-status">
           <span className="live-dot" />
           LIVE ANALYSIS
         </div>
       </header>
 
-      <section className="hero">
-        <div className="eyebrow hero-eyebrow">
-          AI MARKET ANALYSIS SYSTEM
+      <section className="hero-terminal">
+        <div className="earth-wrap">
+          <div className="earth">
+            <div className="earth-grid" />
+            <div className="earth-light" />
+          </div>
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
         </div>
 
-        <h1>
-          Smart Market
-          <br />
-          <span>Analysis</span>
-        </h1>
+        <div className="hero-copy">
+          <div className="eyebrow">GLOBAL MARKET INTELLIGENCE</div>
 
-        <p>
-          Automated technical analysis for NIFTY 50 and BANK NIFTY using
-          market indicators, momentum and volatility.
-        </p>
-      </section>
+          <h2>
+            TRADE WITH
+            <br />
+            <span>DATA.</span>
+          </h2>
 
-      <section className="market-cards">
-        <div className="market-card">
-          <div className="card-label">NIFTY 50</div>
-          <div className="market-price">{money(data.nifty.price)}</div>
+          <p>
+            Automated technical analysis powered by market momentum,
+            volatility and price structure.
+          </p>
 
-          <div className="mini-data">
-            <span>EMA20 {money(data.nifty.ema20)}</span>
-            <span>RSI {data.nifty.rsi.toFixed(2)}</span>
+          <div className="hero-status">
+            <span className="live-dot" />
+            MARKET DATA CONNECTED
           </div>
         </div>
+      </section>
 
-        <div className="market-card">
-          <div className="card-label">BANK NIFTY</div>
-          <div className="market-price">{money(data.bankNifty.price)}</div>
+      <section className="ticker">
+        <div>
+          NIFTY 50 <strong>{money(data.nifty.price)}</strong>
+          <small>RSI {data.nifty.rsi.toFixed(2)}</small>
+        </div>
 
-          <div className="mini-data">
-            <span>EMA20 {money(data.bankNifty.ema20)}</span>
-            <span>RSI {data.bankNifty.rsi.toFixed(2)}</span>
+        <div>
+          BANK NIFTY <strong>{money(data.bankNifty.price)}</strong>
+          <small>RSI {data.bankNifty.rsi.toFixed(2)}</small>
+        </div>
+
+        <div>
+          INDIA VIX <strong>{data.vix.price.toFixed(2)}</strong>
+          <small>VOLATILITY</small>
+        </div>
+      </section>
+
+      <section className="dashboard">
+
+        <div className="instrument">
+          <div className="instrument-head">
+            <div>
+              <span className="eyebrow">INDEX / NSE</span>
+              <h2>NIFTY 50</h2>
+            </div>
+
+            <div className="price">
+              ₹{money(data.nifty.price)}
+              <small>LIVE</small>
+            </div>
           </div>
+
+          <Chart data={data.nifty} />
+          <Indicators data={data.nifty} />
+          <Signal data={data.nifty} />
         </div>
 
-        <div className="market-card">
-          <div className="card-label">INDIA VIX</div>
-          <div className="market-price">{data.vix.price.toFixed(2)}</div>
+        <div className="instrument">
+          <div className="instrument-head">
+            <div>
+              <span className="eyebrow">INDEX / NSE</span>
+              <h2>BANK NIFTY</h2>
+            </div>
 
-          <div className="vix-label">Market Volatility</div>
+            <div className="price">
+              ₹{money(data.bankNifty.price)}
+              <small>LIVE</small>
+            </div>
+          </div>
+
+          <Chart data={data.bankNifty} />
+          <Indicators data={data.bankNifty} />
+          <Signal data={data.bankNifty} />
         </div>
+
       </section>
 
-      <section className="analysis-grid">
-        <SignalPanel title="NIFTY 50" data={data.nifty} />
-        <IndicatorPanel title="NIFTY 50" data={data.nifty} />
+      <section className="system-bar">
+        <div>
+          <span className="green-dot" />
+          DATA CONNECTED
+        </div>
 
-        <SignalPanel title="BANK NIFTY" data={data.bankNifty} />
-        <IndicatorPanel title="BANK NIFTY" data={data.bankNifty} />
+        <div>SOURCE: <b>{data.source}</b></div>
+        <div>UPDATED: <b>{updated}</b></div>
+        <div>AUTO REFRESH: <b>30 SEC</b></div>
       </section>
 
-      <section className="status-bar">
+      <footer>
         <div>
-          <span className="connected-dot" />
-          <strong>DATA CONNECTED</strong>
+          ⚠️ Analytical / educational tool. Signals are generated from
+          technical indicators and are not guaranteed financial advice.
         </div>
 
-        <div>
-          Source: <strong>{data.source}</strong>
+        <div className="developer">
+          ✨ Developed by <strong>Abhishek Gupta</strong>
         </div>
-
-        <div>
-          Updated: <strong>{updatedTime}</strong>
-        </div>
-
-        <div>
-          Auto Refresh: <strong>30 sec</strong>
-        </div>
-      </section>
-
-     <footer>
-  ⚠️ MarketRakshak is an analytical/educational tool. Signals are
-  generated from technical indicators and are not guaranteed financial
-  advice.
-
-  <div
-    style={{
-      marginTop: "18px",
-      paddingTop: "18px",
-      borderTop: "1px solid #164b36",
-      color: "#9fb5ad",
-      fontSize: "15px",
-    }}
-  >
-    ✨ Developed by{" "}
-    <strong style={{ color: "#42e88a" }}>
-      Abhishek Gupta
-    </strong>
-  </div>
-</footer>
-
-</main>
-);
+      </footer>
+    </main>
+  );
 }

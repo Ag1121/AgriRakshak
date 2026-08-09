@@ -317,18 +317,21 @@ export default function Home() {
         </div>
       </section>
 
-      <footer>
-        ⚠️ MarketRakshak is an analytical/educational tool. Signals are
-        generated from technical indicators and are not guaranteed financial
-        advice.
-      </footer>
-    </main>
-  );
-}<footer style={{
-  textAlign: "center",
-  padding: "25px",
-  color: "#9fb5ad",
-  borderTop: "1px solid #12352a"
-}}>
-  ✨ Developed by <strong style={{color:"#535554"}}>Abhishek Gupta</strong>
+     <footer>
+  ⚠️ MarketRakshak is an analytical/educational tool. Signals are
+  generated from technical indicators and are not guaranteed financial
+  advice.
+
+  <div style={{
+    marginTop: "18px",
+    paddingTop: "18px",
+    borderTop: "1px solid #164b36",
+    color: "#9fb5ad",
+    fontSize: "15px"
+  }}>
+    ✨ Developed by{" "}
+    <strong style={{ color: "#42e88a" }}>
+      Abhishek Gupta
+    </strong>
+  </div>
 </footer>
